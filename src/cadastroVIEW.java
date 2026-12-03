@@ -140,12 +140,30 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
+        String nome = cadastroNome.getText().trim();
+        String valor = cadastroValor.getText().trim();
         String status = "A Venda";
+        
+        if (nome.isEmpty() || valor.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Preencha o nome e o valor do produto.",
+                    "Atenção", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int valorNumerico;
+        try {
+            valorNumerico = Integer.parseInt(valor);
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Informe um valor numérico válido (somente números inteiros).",
+                    "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        ProdutosDTO produto = new ProdutosDTO();
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
+        produto.setValor(valorNumerico);
         produto.setStatus(status);
         
         ProdutosDAO produtodao = new ProdutosDAO();
