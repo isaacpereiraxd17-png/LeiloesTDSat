@@ -1,4 +1,4 @@
-
+import javax.swing.JOptionPane;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 
@@ -136,17 +136,32 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+String idTexto = id_produto_venda.getText().trim();
+        if (idTexto.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Informe o ID do produto para vender.");
+            return;
+        }
+
+        try {
+            int id = Integer.parseInt(idTexto);
+            ProdutosDAO produtosdao = new ProdutosDAO();
+            boolean vendido = produtosdao.venderProduto(id);
+
+            if (vendido) {
+                JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+                id_produto_venda.setText("");
+                listarProdutos();
+            } else {
+                JOptionPane.showMessageDialog(null, "Produto não encontrado com o ID informado.");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Digite um ID numérico válido.");
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+       vendasVIEW vendas = new vendasVIEW();
+        vendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
